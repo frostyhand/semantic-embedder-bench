@@ -1,0 +1,137 @@
+{
+ "backend_default": {
+  "vs_main_run": {
+   "queries": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 300,
+    "n": 300
+   },
+   "docs": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 512,
+    "n": 512
+   }
+  },
+  "vs_reference": {
+   "queries": {
+    "mean": 0.9609153270721436,
+    "min": 0.9329578280448914,
+    "identical_rows": 0,
+    "n": 300
+   },
+   "docs": {
+    "mean": 0.9605082869529724,
+    "min": 0.9353162050247192,
+    "identical_rows": 0,
+    "n": 512
+   }
+  },
+  "seconds": {}
+ },
+ "backend_gpu": {
+  "vs_main_run": {
+   "queries": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 300,
+    "n": 300
+   },
+   "docs": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 512,
+    "n": 512
+   }
+  },
+  "vs_reference": {
+   "queries": {
+    "mean": 0.9609153270721436,
+    "min": 0.9329578280448914,
+    "identical_rows": 0,
+    "n": 300
+   },
+   "docs": {
+    "mean": 0.9605082869529724,
+    "min": 0.9353162050247192,
+    "identical_rows": 0,
+    "n": 512
+   }
+  },
+  "seconds": {
+   "queries__retrieval-query": 11.6,
+   "docs__retrieval-document": 135.3
+  }
+ },
+ "backend_1thread": {
+  "vs_main_run": {
+   "queries": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 300,
+    "n": 300
+   },
+   "docs": {
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "identical_rows": 512,
+    "n": 512
+   }
+  },
+  "vs_reference": {
+   "queries": {
+    "mean": 0.9609153270721436,
+    "min": 0.9329578280448914,
+    "identical_rows": 0,
+    "n": 300
+   },
+   "docs": {
+    "mean": 0.9605082869529724,
+    "min": 0.9353162050247192,
+    "identical_rows": 0,
+    "n": 512
+   }
+  },
+  "seconds": {}
+ },
+ "backend_x86": {
+  "vs_main_run": {
+   "queries": {
+    "mean": 0.9987843632698059,
+    "min": 0.9976111054420471,
+    "identical_rows": 3,
+    "n": 300
+   },
+   "docs": {
+    "mean": 0.9991157054901123,
+    "min": 0.9987265467643738,
+    "identical_rows": 0,
+    "n": 128
+   }
+  },
+  "vs_reference": {
+   "queries": {
+    "mean": 0.9609429836273193,
+    "min": 0.9342771768569946,
+    "identical_rows": 0,
+    "n": 300
+   },
+   "docs": {
+    "mean": 0.9599055051803589,
+    "min": 0.9456557631492615,
+    "identical_rows": 0,
+    "n": 128
+   }
+  },
+  "seconds": {
+   "queries__retrieval-query": 94.2,
+   "docs__retrieval-document": 268.6
+  },
+  "ranking_vs_arm64_full_index": {
+   "top10_overlap": 0.9753333333333334,
+   "same_top1": 0.98,
+   "identical_top10_order": 0.3233333333333333
+  }
+ }
+}

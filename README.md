@@ -95,6 +95,30 @@ nDCG@10, reference only / browser only / hybrid:
 | 256 | 0.780 / 0.760 / 0.770 | 0.372 / 0.361 / 0.360 |
 | 128 | 0.761 / 0.751 / 0.747 | 0.331 / 0.327 / 0.322 |
 
+### 5. Same Chrome, different settings and architectures
+
+Same inputs (300 SciFact queries, the first 512 documents) re-embedded with
+the same Chrome 159 on the same M4, compared with the main run (`backend.py`,
+`results/backend.json`):
+
+| setting | cosine to main run, mean / min | bit-identical vectors |
+|---|---|---|
+| defaults again | 1.000000 / 1.000000 | 812 of 812 |
+| `PassageEmbedder:AllowGpuExecution/true` | 1.000000 / 1.000000 | 812 of 812 |
+| one thread per priority | 1.000000 / 1.000000 | 812 of 812 |
+| Chrome's x86_64 build under Rosetta 2 (128 docs) | 0.9988 / 0.9976 | 3 of 428 |
+
+The embeddings service runs TFLite with the XNNPACK CPU delegate; allowing
+GPU execution did not change that in 159 (the log still says CPU, and the
+vectors are identical). Thread count changes speed, not results. The x86_64
+build (confirmed: the `PassageEmbeddingsService` process runs under Rosetta)
+uses different CPU kernels and lands about 0.999 from the arm64 vectors, the
+same distance to the reference (0.961), and 97.5% top-10 overlap on the full
+SciFact index (98% same first result, 32% identical top-10 order). So the
+0.96 gap to the reference comes from the shipped model, while devices spread
+by about 0.998. Rosetta is not a real Intel CPU; a native x86 or Windows run
+would firm this up.
+
 ## Files
 
 - `prep_data.py` writes `data/<ds>/{queries,docs}.jsonl, qrels.json`
@@ -103,6 +127,7 @@ nDCG@10, reference only / browser only / hybrid:
 - `analyze.py` writes `results/<ds>.json`
 - `window.mjs` finds the browser input window, `precision_check.py` the bf16/fp16 yardstick
 - `mrl.py` scores shortened vectors
+- `backend.py` compares settings and architectures; `chrome-x86.sh` launches the x86_64 build under Rosetta 2
 
 ## Reproduce
 

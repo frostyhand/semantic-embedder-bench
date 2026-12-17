@@ -2,33 +2,35 @@
 // Usage: node bench_browser.mjs <dataset-dir>
 // Reads <dir>/queries.jsonl and <dir>/docs.jsonl ({id, text}), writes
 // <dir>/browser/<kind>__<taskType>.f32 (row-major float32) and .ids.json.
+// Env: OUT (output subdir, default "browser"), EXTRA_FEATURES (appended to
+// --enable-features), QUERY_TASKS / DOC_TASKS (comma lists), DOC_LIMIT.
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const dir = process.argv[2];
 if (!dir) throw new Error('dataset dir required');
-const outDir = path.join(dir, 'browser');
+const outDir = path.join(dir, process.env.OUT || 'browser');
 fs.mkdirSync(outDir, { recursive: true });
 
 const readJsonl = (f) => fs.readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const queries = readJsonl(path.join(dir, 'queries.jsonl'));
-const docs = readJsonl(path.join(dir, 'docs.jsonl'));
+const docs = readJsonl(path.join(dir, 'docs.jsonl')).slice(0, Number(process.env.DOC_LIMIT) || undefined);
 
 // Which task types to run for each side. "none" means no taskType option.
-const QUERY_TASKS = ['none', 'retrieval-query', 'retrieval-document', 'semantic-similarity', 'classification', 'clustering'];
+const QUERY_TASKS = (process.env.QUERY_TASKS || 'none,retrieval-query,retrieval-document,semantic-similarity,classification,clustering').split(',');
 const DOC_TASKS = (process.env.DOC_TASKS || 'retrieval-document').split(',');
 const BATCH = 32;
 
 const browser = await puppeteer.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: process.env.HEADFUL ? false : true,
   ignoreDefaultArgs: true,
   userDataDir: new URL('./.chrome-profile', import.meta.url).pathname,
   protocolTimeout: 600000,
   dumpio: !!process.env.DUMPIO,
   args: [
-    '--enable-features=AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers',
+    '--enable-features=AIEmbeddingsAPI,AIEmbeddingsAPIForWorkers' + (process.env.EXTRA_FEATURES ? ',' + process.env.EXTRA_FEATURES : ''),
     '--enable-experimental-web-platform-features',
     '--remote-debugging-pipe',
     '--no-first-run',
@@ -95,7 +97,14 @@ async function run(kind, items, task) {
 for (const t of QUERY_TASKS) await run('queries', queries, t);
 for (const t of DOC_TASKS) await run('docs', docs, t);
 
+const metaFile = path.join(outDir, 'meta.json');
+const saveMeta = () => {
+  const prev = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : { runs: {} };
+  fs.writeFileSync(metaFile, JSON.stringify({ ...prev, ...meta, runs: { ...prev.runs, ...meta.runs } }, null, 2));
+};
+saveMeta();
 // Determinism: same text alone vs inside a batch of others, and repeated.
+try {
 meta.determinism = await page.evaluate(async (sample) => {
   const cos = (a, b) => { let s = 0, na = 0, nb = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return s / Math.sqrt(na * nb); };
   const out = [];
@@ -109,8 +118,6 @@ meta.determinism = await page.evaluate(async (sample) => {
   return { n: out.length, minRepeatCos: min('repeat'), minInBatchCos: min('inBatch') };
 }, docs.slice(0, 40).map((d) => d.text));
 console.log(JSON.stringify(meta.determinism));
-
-const metaFile = path.join(outDir, 'meta.json');
-const prev = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : { runs: {} };
-fs.writeFileSync(metaFile, JSON.stringify({ ...prev, ...meta, runs: { ...prev.runs, ...meta.runs } }, null, 2));
+} catch (e) { console.error('determinism check failed:', e.message); }
+saveMeta();
 await browser.close();
