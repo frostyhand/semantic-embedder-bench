@@ -79,6 +79,22 @@ Score shift on each query's reference top 100 (hybrid vs reference): mean
 at the median top-10 reference score, 1.7% (SciFact) and 2.7% (NFCorpus) of
 pairs flip; browser-only 2.8% and 3.9%.
 
+### 4. Shortened vectors (Matryoshka prefixes)
+
+EmbeddingGemma is trained so the first 512, 256 or 128 values, renormalized,
+work as smaller embeddings. Browser vectors keep that property: agreement with
+the reference stays at about 0.96 at every length, and the quality loss from
+shortening tracks the reference model's own loss (`mrl.py`, `results/mrl.json`).
+
+nDCG@10, reference only / browser only / hybrid:
+
+| values kept | SciFact | NFCorpus |
+|---|---|---|
+| 768 | 0.790 / 0.775 / 0.783 | 0.391 / 0.385 / 0.385 |
+| 512 | 0.785 / 0.769 / 0.784 | 0.391 / 0.386 / 0.385 |
+| 256 | 0.780 / 0.760 / 0.770 | 0.372 / 0.361 / 0.360 |
+| 128 | 0.761 / 0.751 / 0.747 | 0.331 / 0.327 / 0.322 |
+
 ## Files
 
 - `prep_data.py` writes `data/<ds>/{queries,docs}.jsonl, qrels.json`
@@ -86,6 +102,7 @@ pairs flip; browser-only 2.8% and 3.9%.
 - `ref_embed.py` embeds them with the reference model
 - `analyze.py` writes `results/<ds>.json`
 - `window.mjs` finds the browser input window, `precision_check.py` the bf16/fp16 yardstick
+- `mrl.py` scores shortened vectors
 
 ## Reproduce
 
