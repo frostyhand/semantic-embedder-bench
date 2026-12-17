@@ -1,0 +1,375 @@
+{
+ "dataset": "nfcorpus",
+ "n_queries": 323,
+ "n_docs": 3633,
+ "browser": {
+  "runs": {
+   "queries__none": {
+    "n": 323,
+    "dim": 768,
+    "ms": 17060,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "queries__retrieval-query": {
+    "n": 323,
+    "dim": 768,
+    "ms": 16223,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "queries__retrieval-document": {
+    "n": 323,
+    "dim": 768,
+    "ms": 16238,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "queries__semantic-similarity": {
+    "n": 323,
+    "dim": 768,
+    "ms": 16725,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "queries__classification": {
+    "n": 323,
+    "dim": 768,
+    "ms": 17193,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "queries__clustering": {
+    "n": 323,
+    "dim": 768,
+    "ms": 16848,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   },
+   "docs__retrieval-document": {
+    "n": 3633,
+    "dim": 768,
+    "ms": 1138596,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   }
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "params": {
+   "supportedSpaces": [
+    {
+     "embeddingSpace": "embeddinggemma-300m",
+     "shutdownDate": null
+    }
+   ]
+  },
+  "embeddingSpace": "embeddinggemma-300m",
+  "maxInputTokens": null,
+  "chromeVersion": "Chrome/159.0.8154.59",
+  "determinism": {
+   "n": 20,
+   "minRepeatCos": 1,
+   "minInBatchCos": 1
+  }
+ },
+ "reference": {
+  "model": "google/embeddinggemma-300m",
+  "device": "mps",
+  "max_seq_length": 2048,
+  "prompts": {
+   "query": "task: search result | query: ",
+   "document": "title: none | text: ",
+   "BitextMining": "task: search result | query: ",
+   "Clustering": "task: clustering | query: ",
+   "Classification": "task: classification | query: ",
+   "InstructionRetrieval": "task: code retrieval | query: ",
+   "MultilabelClassification": "task: classification | query: ",
+   "PairClassification": "task: sentence similarity | query: ",
+   "Reranking": "task: search result | query: ",
+   "Retrieval": "task: search result | query: ",
+   "Retrieval-query": "task: search result | query: ",
+   "Retrieval-document": "title: none | text: ",
+   "STS": "task: sentence similarity | query: ",
+   "Summarization": "task: summarization | query: "
+  },
+  "doc_tokens": {
+   "p50": 337.0,
+   "p99": 707.3599999999997,
+   "max": 2192
+  }
+ },
+ "query_mapping": {
+  "classification": {
+   "best_prompt": "Classification",
+   "best_cos": {
+    "min": 0.8972952365875244,
+    "p1": 0.9063666462898254,
+    "p50": 0.9516807198524475,
+    "mean": 0.9496966600418091
+   },
+   "second": 0.9496966600418091,
+   "all": {
+    "BitextMining": 0.7557672262191772,
+    "Classification": 0.9496966600418091,
+    "Clustering": 0.8016572594642639,
+    "InstructionRetrieval": 0.7953659296035767,
+    "MultilabelClassification": 0.9496966600418091,
+    "PairClassification": 0.7051249742507935,
+    "Reranking": 0.7557672262191772,
+    "Retrieval": 0.7557672262191772,
+    "Retrieval-document": 0.7385215163230896,
+    "Retrieval-query": 0.7557672262191772,
+    "STS": 0.7051249742507935,
+    "Summarization": 0.8640692234039307,
+    "document": 0.7385215163230896,
+    "query": 0.7557672262191772,
+    "raw": 0.7243742346763611
+   }
+  },
+  "clustering": {
+   "best_prompt": "Clustering",
+   "best_cos": {
+    "min": 0.9188826680183411,
+    "p1": 0.941735029220581,
+    "p50": 0.9631361365318298,
+    "mean": 0.9614765048027039
+   },
+   "second": 0.8302026391029358,
+   "all": {
+    "BitextMining": 0.6089561581611633,
+    "Classification": 0.8302026391029358,
+    "Clustering": 0.9614765048027039,
+    "InstructionRetrieval": 0.7462859749794006,
+    "MultilabelClassification": 0.8302026391029358,
+    "PairClassification": 0.5482667088508606,
+    "Reranking": 0.6089561581611633,
+    "Retrieval": 0.6089561581611633,
+    "Retrieval-document": 0.6615533828735352,
+    "Retrieval-query": 0.6089561581611633,
+    "STS": 0.5482667088508606,
+    "Summarization": 0.7890145778656006,
+    "document": 0.6615533828735352,
+    "query": 0.6089561581611633,
+    "raw": 0.6318005323410034
+   }
+  },
+  "none": {
+   "best_prompt": "raw",
+   "best_cos": {
+    "min": 0.8145245313644409,
+    "p1": 0.8424890041351318,
+    "p50": 0.9312617778778076,
+    "mean": 0.9242063164710999
+   },
+   "second": 0.7601023316383362,
+   "all": {
+    "BitextMining": 0.7601023316383362,
+    "Classification": 0.7089828848838806,
+    "Clustering": 0.5850793719291687,
+    "InstructionRetrieval": 0.5932320952415466,
+    "MultilabelClassification": 0.7089828848838806,
+    "PairClassification": 0.6708640456199646,
+    "Reranking": 0.7601023316383362,
+    "Retrieval": 0.7601023316383362,
+    "Retrieval-document": 0.752901017665863,
+    "Retrieval-query": 0.7601023316383362,
+    "STS": 0.6708640456199646,
+    "Summarization": 0.7070649862289429,
+    "document": 0.752901017665863,
+    "query": 0.7601023316383362,
+    "raw": 0.9242063164710999
+   }
+  },
+  "retrieval-document": {
+   "best_prompt": "Retrieval-document",
+   "best_cos": {
+    "min": 0.8517220616340637,
+    "p1": 0.9145229458808899,
+    "p50": 0.9645111560821533,
+    "mean": 0.9617449641227722
+   },
+   "second": 0.9617449641227722,
+   "all": {
+    "BitextMining": 0.7308370471000671,
+    "Classification": 0.7488605380058289,
+    "Clustering": 0.6751137375831604,
+    "InstructionRetrieval": 0.6448203921318054,
+    "MultilabelClassification": 0.7488605380058289,
+    "PairClassification": 0.7037453651428223,
+    "Reranking": 0.7308370471000671,
+    "Retrieval": 0.7308370471000671,
+    "Retrieval-document": 0.9617449641227722,
+    "Retrieval-query": 0.7308370471000671,
+    "STS": 0.7037453651428223,
+    "Summarization": 0.7530288696289062,
+    "document": 0.9617449641227722,
+    "query": 0.7308370471000671,
+    "raw": 0.7730247974395752
+   }
+  },
+  "retrieval-query": {
+   "best_prompt": "BitextMining",
+   "best_cos": {
+    "min": 0.8951148986816406,
+    "p1": 0.9258587956428528,
+    "p50": 0.9658843278884888,
+    "mean": 0.9640414118766785
+   },
+   "second": 0.9640414118766785,
+   "all": {
+    "BitextMining": 0.9640414118766785,
+    "Classification": 0.7480326890945435,
+    "Clustering": 0.5984061360359192,
+    "InstructionRetrieval": 0.5978108644485474,
+    "MultilabelClassification": 0.7480326890945435,
+    "PairClassification": 0.7446700930595398,
+    "Reranking": 0.9640414118766785,
+    "Retrieval": 0.9640414118766785,
+    "Retrieval-document": 0.7324588298797607,
+    "Retrieval-query": 0.9640414118766785,
+    "STS": 0.7446700930595398,
+    "Summarization": 0.8042360544204712,
+    "document": 0.7324588298797607,
+    "query": 0.9640414118766785,
+    "raw": 0.7481836080551147
+   }
+  },
+  "semantic-similarity": {
+   "best_prompt": "PairClassification",
+   "best_cos": {
+    "min": 0.8619488477706909,
+    "p1": 0.9431463479995728,
+    "p50": 0.9675092101097107,
+    "mean": 0.9660608768463135
+   },
+   "second": 0.9660608768463135,
+   "all": {
+    "BitextMining": 0.7516970038414001,
+    "Classification": 0.7198749780654907,
+    "Clustering": 0.5680103302001953,
+    "InstructionRetrieval": 0.6172870993614197,
+    "MultilabelClassification": 0.7198749780654907,
+    "PairClassification": 0.9660608768463135,
+    "Reranking": 0.7516970038414001,
+    "Retrieval": 0.7516970038414001,
+    "Retrieval-document": 0.7153936624526978,
+    "Retrieval-query": 0.7516970038414001,
+    "STS": 0.9660608768463135,
+    "Summarization": 0.7243318557739258,
+    "document": 0.7153936624526978,
+    "query": 0.7516970038414001,
+    "raw": 0.6771489381790161
+   }
+  }
+ },
+ "doc_mapping": {
+  "retrieval-document": {
+   "raw": {
+    "min": 0.8803746104240417,
+    "p1": 0.9104424715042114,
+    "p50": 0.9373540878295898,
+    "mean": 0.9364442825317383
+   },
+   "document": {
+    "min": 0.899786114692688,
+    "p1": 0.9473881721496582,
+    "p50": 0.9625272750854492,
+    "mean": 0.9619224071502686
+   }
+  }
+ },
+ "doc_cos_by_tokens": {
+  "0-128": {
+   "n": 101,
+   "min": 0.9438654184341431,
+   "p1": 0.9553594589233398,
+   "p50": 0.9660645723342896,
+   "mean": 0.965357780456543
+  },
+  "128-256": {
+   "n": 785,
+   "min": 0.9456356763839722,
+   "p1": 0.9548237323760986,
+   "p50": 0.965538740158081,
+   "mean": 0.9651590585708618
+  },
+  "256-512": {
+   "n": 2442,
+   "min": 0.9342320561408997,
+   "p1": 0.9493041038513184,
+   "p50": 0.9619291424751282,
+   "mean": 0.9614949822425842
+  },
+  "512-1024": {
+   "n": 295,
+   "min": 0.9314954280853271,
+   "p1": 0.9425606727600098,
+   "p50": 0.9575613737106323,
+   "mean": 0.9568592309951782
+  },
+  "1024-max": {
+   "n": 10,
+   "min": 0.899786114692688,
+   "p1": 0.9009395241737366,
+   "p50": 0.9330490827560425,
+   "mean": 0.9268927574157715
+  }
+ },
+ "retrieval": {
+  "ref_query__ref_doc (official usage)": {
+   "ndcg@10": 0.3914701241653602,
+   "recall@10": 0.20399036582117167
+  },
+  "browser_query__browser_doc (taskTypes)": {
+   "ndcg@10": 0.384917957613029,
+   "recall@10": 0.19769650369352382
+  },
+  "browser_query__ref_doc (hybrid: client query, server index)": {
+   "ndcg@10": 0.3850093672228444,
+   "recall@10": 0.1994681463107679
+  },
+  "ref_query__browser_doc": {
+   "ndcg@10": 0.3837645476151867,
+   "recall@10": 0.20038622840856435
+  },
+  "ref_raw__ref_raw (no prompts)": {
+   "ndcg@10": 0.34926199118768875,
+   "recall@10": 0.16824695492618497
+  },
+  "ref_query__ref_raw (prompt mismatch)": {
+   "ndcg@10": 0.388467739586308,
+   "recall@10": 0.1942568391157068
+  }
+ },
+ "top10_overlap_vs_ref": {
+  "ref_query__ref_doc (official usage)": 1.0,
+  "browser_query__browser_doc (taskTypes)": 0.8055727554179568,
+  "browser_query__ref_doc (hybrid: client query, server index)": 0.861609907120743,
+  "ref_query__browser_doc": 0.8588235294117648,
+  "ref_raw__ref_raw (no prompts)": 0.6065015479876161,
+  "ref_query__ref_raw (prompt mismatch)": 0.8340557275541797
+ },
+ "score_shift_top100": {
+  "hybrid": {
+   "mean_abs": 0.012998747639358044,
+   "p99_abs": 0.048114992678165436,
+   "mean_signed": -0.007414825726300478,
+   "threshold": 0.41091272234916687,
+   "threshold_flip_rate": 0.026873065015479876
+  },
+  "browser_only": {
+   "mean_abs": 0.01815478503704071,
+   "p99_abs": 0.06021300330758095,
+   "mean_signed": 0.00969539862126112,
+   "threshold": 0.41091272234916687,
+   "threshold_flip_rate": 0.03900928792569659
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "semantic-embedder-bench",
+  "version": "1.0.0",
+  "description": "Chrome SemanticEmbedder vs its open-weight reference model",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "^26.2.0"
+  },
+  "private": true
+}

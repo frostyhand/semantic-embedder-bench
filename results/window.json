@@ -1,0 +1,11 @@
+{
+ "none": {
+  "words": 1429,
+  "tokens_incl_special_and_prompt": 2048
+ },
+ "retrieval-document": {
+  "words": 1425,
+  "tokens_incl_special_and_prompt": 2048
+ },
+ "note": "Shortest word prefix of 40 concatenated SciFact docs whose browser embedding equals the full text's; tokens counted with the reference tokenizer."
+}

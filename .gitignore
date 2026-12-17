@@ -1,0 +1,6 @@
+.venv/
+node_modules/
+.chrome-profile/
+data/
+logs_*.txt
+__pycache__/

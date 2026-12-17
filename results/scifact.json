@@ -1,0 +1,327 @@
+{
+ "dataset": "scifact",
+ "n_queries": 300,
+ "n_docs": 5183,
+ "browser": {
+  "runs": {
+   "docs__retrieval-document": {
+    "n": 5183,
+    "dim": 768,
+    "ms": 1680109,
+    "spaces": [
+     "embeddinggemma-300m"
+    ]
+   }
+  },
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "params": {
+   "supportedSpaces": [
+    {
+     "embeddingSpace": "embeddinggemma-300m",
+     "shutdownDate": null
+    }
+   ]
+  },
+  "embeddingSpace": "embeddinggemma-300m",
+  "maxInputTokens": null,
+  "chromeVersion": "Chrome/159.0.8154.59",
+  "determinism": {
+   "n": 20,
+   "minRepeatCos": 1,
+   "minInBatchCos": 1
+  }
+ },
+ "reference": {
+  "model": "google/embeddinggemma-300m",
+  "device": "mps",
+  "max_seq_length": 2048,
+  "prompts": {
+   "query": "task: search result | query: ",
+   "document": "title: none | text: ",
+   "BitextMining": "task: search result | query: ",
+   "Clustering": "task: clustering | query: ",
+   "Classification": "task: classification | query: ",
+   "InstructionRetrieval": "task: code retrieval | query: ",
+   "MultilabelClassification": "task: classification | query: ",
+   "PairClassification": "task: sentence similarity | query: ",
+   "Reranking": "task: search result | query: ",
+   "Retrieval": "task: search result | query: ",
+   "Retrieval-query": "task: search result | query: ",
+   "Retrieval-document": "title: none | text: ",
+   "STS": "task: sentence similarity | query: ",
+   "Summarization": "task: summarization | query: "
+  },
+  "doc_tokens": {
+   "p50": 283.0,
+   "p99": 796.3600000000006,
+   "max": 1898
+  }
+ },
+ "query_mapping": {
+  "classification": {
+   "best_prompt": "Classification",
+   "best_cos": {
+    "min": 0.9014565348625183,
+    "p1": 0.9141414165496826,
+    "p50": 0.9492859840393066,
+    "mean": 0.9471675753593445
+   },
+   "second": 0.9471675753593445,
+   "all": {
+    "BitextMining": 0.7498787045478821,
+    "Classification": 0.9471675753593445,
+    "Clustering": 0.7954061627388,
+    "InstructionRetrieval": 0.7634217143058777,
+    "MultilabelClassification": 0.9471675753593445,
+    "PairClassification": 0.6889563798904419,
+    "Reranking": 0.7498787045478821,
+    "Retrieval": 0.7498787045478821,
+    "Retrieval-document": 0.7384558320045471,
+    "Retrieval-query": 0.7498787045478821,
+    "STS": 0.6889563798904419,
+    "Summarization": 0.8634034991264343,
+    "document": 0.7384558320045471,
+    "query": 0.7498787045478821,
+    "raw": 0.7358924150466919
+   }
+  },
+  "clustering": {
+   "best_prompt": "Clustering",
+   "best_cos": {
+    "min": 0.8651695847511292,
+    "p1": 0.9117509126663208,
+    "p50": 0.9501438140869141,
+    "mean": 0.9477515816688538
+   },
+   "second": 0.8740698099136353,
+   "all": {
+    "BitextMining": 0.6928011178970337,
+    "Classification": 0.8103955984115601,
+    "Clustering": 0.9477515816688538,
+    "InstructionRetrieval": 0.7072075605392456,
+    "MultilabelClassification": 0.8103955984115601,
+    "PairClassification": 0.5939704179763794,
+    "Reranking": 0.6928011178970337,
+    "Retrieval": 0.6928011178970337,
+    "Retrieval-document": 0.6643761992454529,
+    "Retrieval-query": 0.6928011178970337,
+    "STS": 0.5939704179763794,
+    "Summarization": 0.8740698099136353,
+    "document": 0.6643761992454529,
+    "query": 0.6928011178970337,
+    "raw": 0.6807842254638672
+   }
+  },
+  "none": {
+   "best_prompt": "raw",
+   "best_cos": {
+    "min": 0.8900972008705139,
+    "p1": 0.9111229777336121,
+    "p50": 0.9450908899307251,
+    "mean": 0.9430999755859375
+   },
+   "second": 0.8679726123809814,
+   "all": {
+    "BitextMining": 0.8474001884460449,
+    "Classification": 0.7475748658180237,
+    "Clustering": 0.6766626238822937,
+    "InstructionRetrieval": 0.5929794311523438,
+    "MultilabelClassification": 0.7475748658180237,
+    "PairClassification": 0.7510114908218384,
+    "Reranking": 0.8474001884460449,
+    "Retrieval": 0.8474001884460449,
+    "Retrieval-document": 0.8679726123809814,
+    "Retrieval-query": 0.8474001884460449,
+    "STS": 0.7510114908218384,
+    "Summarization": 0.7655482888221741,
+    "document": 0.8679726123809814,
+    "query": 0.8474001884460449,
+    "raw": 0.9430999755859375
+   }
+  },
+  "retrieval-document": {
+   "best_prompt": "Retrieval-document",
+   "best_cos": {
+    "min": 0.941642701625824,
+    "p1": 0.9471197724342346,
+    "p50": 0.9636311531066895,
+    "mean": 0.9629334807395935
+   },
+   "second": 0.9629334807395935,
+   "all": {
+    "BitextMining": 0.8475468754768372,
+    "Classification": 0.7580251097679138,
+    "Clustering": 0.6773806810379028,
+    "InstructionRetrieval": 0.6275243163108826,
+    "MultilabelClassification": 0.7580251097679138,
+    "PairClassification": 0.7743025422096252,
+    "Reranking": 0.8475468754768372,
+    "Retrieval": 0.8475468754768372,
+    "Retrieval-document": 0.9629334807395935,
+    "Retrieval-query": 0.8475468754768372,
+    "STS": 0.7743025422096252,
+    "Summarization": 0.7691231369972229,
+    "document": 0.9629334807395935,
+    "query": 0.8475468754768372,
+    "raw": 0.8616489768028259
+   }
+  },
+  "retrieval-query": {
+   "best_prompt": "BitextMining",
+   "best_cos": {
+    "min": 0.9329578280448914,
+    "p1": 0.9404665231704712,
+    "p50": 0.9621015787124634,
+    "mean": 0.9609153270721436
+   },
+   "second": 0.9609153270721436,
+   "all": {
+    "BitextMining": 0.9609153270721436,
+    "Classification": 0.7663843035697937,
+    "Clustering": 0.701079785823822,
+    "InstructionRetrieval": 0.5813249945640564,
+    "MultilabelClassification": 0.7663843035697937,
+    "PairClassification": 0.7686070203781128,
+    "Reranking": 0.9609153270721436,
+    "Retrieval": 0.9609153270721436,
+    "Retrieval-document": 0.8540902733802795,
+    "Retrieval-query": 0.9609153270721436,
+    "STS": 0.7686070203781128,
+    "Summarization": 0.8202399015426636,
+    "document": 0.8540902733802795,
+    "query": 0.9609153270721436,
+    "raw": 0.837885856628418
+   }
+  },
+  "semantic-similarity": {
+   "best_prompt": "PairClassification",
+   "best_cos": {
+    "min": 0.9455598592758179,
+    "p1": 0.948474645614624,
+    "p50": 0.9664902687072754,
+    "mean": 0.9657057523727417
+   },
+   "second": 0.9657057523727417,
+   "all": {
+    "BitextMining": 0.7743713855743408,
+    "Classification": 0.7096611261367798,
+    "Clustering": 0.6066254377365112,
+    "InstructionRetrieval": 0.5901574492454529,
+    "MultilabelClassification": 0.7096611261367798,
+    "PairClassification": 0.9657057523727417,
+    "Reranking": 0.7743713855743408,
+    "Retrieval": 0.7743713855743408,
+    "Retrieval-document": 0.7823097705841064,
+    "Retrieval-query": 0.7743713855743408,
+    "STS": 0.9657057523727417,
+    "Summarization": 0.7116732001304626,
+    "document": 0.7823097705841064,
+    "query": 0.7743713855743408,
+    "raw": 0.7550569176673889
+   }
+  }
+ },
+ "doc_mapping": {
+  "retrieval-document": {
+   "raw": {
+    "min": 0.8771592378616333,
+    "p1": 0.9029865264892578,
+    "p50": 0.934425950050354,
+    "mean": 0.933144211769104
+   },
+   "document": {
+    "min": 0.886961817741394,
+    "p1": 0.9448450207710266,
+    "p50": 0.961129367351532,
+    "mean": 0.9605120420455933
+   }
+  }
+ },
+ "doc_cos_by_tokens": {
+  "0-128": {
+   "n": 131,
+   "min": 0.9509567022323608,
+   "p1": 0.9558510780334473,
+   "p50": 0.9650421738624573,
+   "mean": 0.9646763205528259
+  },
+  "128-256": {
+   "n": 1835,
+   "min": 0.9353162050247192,
+   "p1": 0.9507706761360168,
+   "p50": 0.9630315899848938,
+   "mean": 0.9626902341842651
+  },
+  "256-512": {
+   "n": 2832,
+   "min": 0.9232972860336304,
+   "p1": 0.9459107518196106,
+   "p50": 0.9600958824157715,
+   "mean": 0.9597073793411255
+  },
+  "512-1024": {
+   "n": 374,
+   "min": 0.9294673204421997,
+   "p1": 0.9387388825416565,
+   "p50": 0.9566782712936401,
+   "mean": 0.9556489586830139
+  },
+  "1024-max": {
+   "n": 11,
+   "min": 0.886961817741394,
+   "p1": 0.888629674911499,
+   "p50": 0.9251998662948608,
+   "mean": 0.9200548529624939
+  }
+ },
+ "retrieval": {
+  "ref_query__ref_doc (official usage)": {
+   "ndcg@10": 0.7895060988731093,
+   "recall@10": 0.9158888888888889
+  },
+  "browser_query__browser_doc (taskTypes)": {
+   "ndcg@10": 0.7749564273943954,
+   "recall@10": 0.9045555555555556
+  },
+  "browser_query__ref_doc (hybrid: client query, server index)": {
+   "ndcg@10": 0.783430125849139,
+   "recall@10": 0.9112222222222223
+  },
+  "ref_query__browser_doc": {
+   "ndcg@10": 0.776235133585612,
+   "recall@10": 0.9045555555555556
+  },
+  "ref_raw__ref_raw (no prompts)": {
+   "ndcg@10": 0.7749209280472144,
+   "recall@10": 0.9002222222222223
+  },
+  "ref_query__ref_raw (prompt mismatch)": {
+   "ndcg@10": 0.7853930169387368,
+   "recall@10": 0.9158888888888889
+  }
+ },
+ "top10_overlap_vs_ref": {
+  "ref_query__ref_doc (official usage)": 1.0,
+  "browser_query__browser_doc (taskTypes)": 0.8206666666666668,
+  "browser_query__ref_doc (hybrid: client query, server index)": 0.8686666666666667,
+  "ref_query__browser_doc": 0.865,
+  "ref_raw__ref_raw (no prompts)": 0.7043333333333333,
+  "ref_query__ref_raw (prompt mismatch)": 0.8496666666666668
+ },
+ "score_shift_top100": {
+  "hybrid": {
+   "mean_abs": 0.013429464772343636,
+   "p99_abs": 0.04619427025318146,
+   "mean_signed": -0.008249368518590927,
+   "threshold": 0.4396812617778778,
+   "threshold_flip_rate": 0.017366666666666666
+  },
+  "browser_only": {
+   "mean_abs": 0.01760096289217472,
+   "p99_abs": 0.05602003261446953,
+   "mean_signed": 0.008548805490136147,
+   "threshold": 0.4396812617778778,
+   "threshold_flip_rate": 0.027966666666666667
+  }
+ }
+}
